@@ -28,6 +28,8 @@ The core of zebra lib are the variables,
 # Static Functions
 ## v(options)
 
+Creates a new variable, same as `new Variable(options)`
+
 * Options 
  * domain: array of possible values for the variable.
 * Usage: 
@@ -37,6 +39,15 @@ The core of zebra lib are the variables,
 
 # Varible Methods
 ## saveAndLoad(vars)
+
+Returns an object to save and load variables state.
+* vars: array of variables to save/load,
+* returns an object with a save and load method.
+* Usage:
+ * `var sl = Variable.saveAndLoad([a, b, c]);`
+ * `sl.save()` save variable state a, b, c 
+ * `sl.load()` restore saved state of variables a, b, c.
+
 ## getValue()
 ## getValues()
 ## unify(v)
