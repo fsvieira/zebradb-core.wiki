@@ -39,7 +39,7 @@ The core of zebra lib are the variables,
 ## tryValues(sl)
 
 # Events
-## onvalue()
-## ondomain()
+## onvalue(fn)
+## ondomain(fn)
 
 
