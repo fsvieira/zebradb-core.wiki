@@ -28,6 +28,13 @@ The core of zebra lib are the variables,
 # Static Functions
 ## v(options)
 
+* Options 
+ * domain: array of possible values for the variable.
+* Usage: 
+ * `var a = Variable.v()`
+ * `var a = Variable.v({domain: [1, 2, 3])`
+ * `var a = Variable.v({domain: ["blue", "yellow", "red"])`
+
 # Varible Methods
 ## saveAndLoad(vars)
 ## getValue()
