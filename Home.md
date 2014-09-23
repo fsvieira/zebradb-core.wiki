@@ -8,7 +8,7 @@ The core of zebra lib are the variables,
 
 # Variables API
 
-* [Static Functions](.#Static Functions)
+* [Static Functions](#static-functions)
  * [v()](#v)
  * [saveAndLoad()
 
