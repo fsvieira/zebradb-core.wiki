@@ -9,34 +9,34 @@ The core of zebra lib are the variables,
 # Variables API
 
 * [Static Functions](#static-functions)
- * [v()](#v)
- * [saveAndLoad()
+ * [v()](#voptions)
+ * [saveAndLoad()](#saveandloadvars)
 
-* [Variable Methods](#Variable Methods)
- * [getValue()
- * [getValues()
- * [unify()
- * [setValue()
- * [notUnify()
- * [setNoValue()
- * [tryValues()
+* [Variable Methods](#variable-methods)
+ * [getValue()](#getvalue)
+ * [getValues()](#getvalues)
+ * [unify()](#unifyv)
+ * [notUnify()](#notunifyv)
+ * [setValue()](#setvaluevalue)
+ * [setNoValue()](#setnovaluevalue)
+ * [tryValues()](#tryvaluessl)
 
-* [Events
- * [onvalue()
- * [ondomain()
+* [Events](#events)
+ * [onvalue()](#onvaluefn)
+ * [ondomain()](#ondomainfn)
 
-### Static Functions
-## v(options) 
+# Static Functions
+## v(options)
 
 # Varible Methods
-## saveAndLoad()
+## saveAndLoad(vars)
 ## getValue()
 ## getValues()
-## unify()
-## setValue()
-## notUnify()
-## setNoValue()
-## tryValues()
+## unify(v)
+## notUnify(v)
+## setValue(value)
+## setNoValue(value)
+## tryValues(sl)
 
 # Events
 ## onvalue()
