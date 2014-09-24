@@ -4,7 +4,10 @@ zebrajs is a constrain problem solving lib made in JavaScript. The goal of the l
 
 The zebrajs variables are defined in a way that they dont depend on any search algorithm letting users to define their own methods: such as deep search, backtracking, genetic search...
 
-The core of zebra lib are the variables, 
+The core of zebra lib are the variables.
+
+[Variable API](api) 
+
 
 # Variables API
 
@@ -116,7 +119,6 @@ This function is meant to reduce the domain (possible) values.
  * fn: function(variable,values) to be called when domain changes. It also fires when variable value is set.
 * Usage:
  * `a.ondomain(function (a, values) {console.log("a = " + values + "=" + a.getValues())})`
-
 
 
 
