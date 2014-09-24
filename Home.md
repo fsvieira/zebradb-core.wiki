@@ -6,7 +6,7 @@ The zebrajs variables are defined in a way that they dont depend on any search a
 
 The core of zebra lib are the variables.
 
-[Quick Start](Quick Start)
-[Variable API](Variable API)
+* [Quick Start](Quick Start)
+* [Variable API](Variable API)
 
 
