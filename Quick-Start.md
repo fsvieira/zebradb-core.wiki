@@ -5,6 +5,12 @@ Just copy the file: https://github.com/fsvieira/zebrajs/blob/master/lib/variable
 include it on your (nodejs) application like this:
 `var Variable = require("variable")`
 
+## Tests
+A great source of examples are the test file https://github.com/fsvieira/zebrajs/blob/master/test/test.js
+* If you want to run the examples:
+ * Execute mocha (http://visionmedia.github.io/mocha/).
+ * You also will need to install should (https://github.com/visionmedia/should.js).
+
 ## Create a variable
 There is few options to create a variable:
 * No initial values,
