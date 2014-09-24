@@ -78,7 +78,7 @@ When variable is successfully unified they behave as being the exactly same vari
  * `console.log(v(["blue", "yellow"]).unify(v(["red", "white"]))); \\ false`, variables will never be equal because domains has no common values.
 
 ## NotUnify
-Variable not unify is similar to not equal operation, it places a constrain on both variables to not have ever the same value. 
+Variable not unify is similar to not equal operation, it places a constrain on both variables to never have the same value. 
 
 * notUnify simple variables,
  * `console.log(v().notUnify(v())); \\ true`
@@ -101,6 +101,43 @@ notUnify function checks reference and value constrains, if none of constrains a
       var a = v({domain: ["blue"]}), b = v({domain: ["blue"]});
       console.log(a.notUnify(b)); // false, a = 1; b = 1 so a = b; 
     </pre> 
+
+## Save and Load variables
+Sometimes we want to be able to save variables state and restore them, for example if we want to implement a backtrack algorithm we need to be able to save variable state before trying some values and when we are done we need to restore the previews state of variables.
+To do that we can use the Variable.saveAndLoad function to get an object with two methods: save and load.
+
+Example:
+<pre>
+var a=v();
+var b=v();
+var sl = Variable.saveAndLoad([a, b]);
+
+console.log(a.getValue()); // undefined
+console.log(b.getValue()); // undefined
+
+// save variables state,
+sl.save();
+a.setValue("blue");
+console.log(a.getValue()); // blue
+console.log(b.getValue()); // undefined
+
+// save variable state again,
+sl.save();
+b.setValue("yellow");
+console.log(a.getValue()); // blue
+console.log(b.getValue()); // yellow
+
+// restore to previews saved state,
+sl.load();
+console.log(a.getValue()); // blue
+console.log(b.getValue()); // undefined
+
+// restore to init state,
+sl.load();
+console.log(a.getValue()); // undefined
+console.log(b.getValue()); // undefined
+</pre>
+
 
 ## WORK IN PROGRESS :dancer: 
 -- Need to finish this documentation, meanwhile check the API ;) 
