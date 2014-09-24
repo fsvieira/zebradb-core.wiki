@@ -75,7 +75,7 @@ When variable is successfully unified they behave as being the exactly same vari
  * `console.log(v(["blue", "yellow", "red"]).unify(v(["blue", "yellow"]))); \\ true and domain=["blue", "yellow"]`
 * Unify two variables with excluding domains,
  * `console.log(v(["blue"]).unify(v(["yellow"]))); \\ false`, variables will never be equal, 
- * `console.log(v(["blue", "yellow"]).unify(v(["red", "white"]))); \\ false, variables will never be equal because domains has no common values.
+ * `console.log(v(["blue", "yellow"]).unify(v(["red", "white"]))); \\ false`, variables will never be equal because domains has no common values.
 
 
 ## WORK IN PROGRESS :dancer: 
