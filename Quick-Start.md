@@ -59,7 +59,24 @@ Use setNoValue(value) to constrain variable to not ever get that value,
  * `console.log(v(["red", "yellow"]).setNoValue("blue")); // true, but domain remains the same`
  * `console.log(v(["blue"]).setNoValue("blue")); // false, value already set to "blue"`
 
-Notice that setNoValue affects domain, meaning that other function like setValue are also affected by it.
+Notice that setNoValue affects domain, meaning that other functions like setValue are also affected by it.
+
+## Unify
+Variable unification is similar to equal operation, you can unify two variables using the unify() function.
+When variable is successfully unified they behave as being the exactly same variable, so they share same domain/value and restrictions.
+
+* Unify two simple variables,
+ * `console.log(v().unify(v())); \\ true`
+ * `console.log(v(["blue"]).unify(v())); \\ true, and domain=["blue"]`
+ * `console.log(v(["blue"]).unify(v(["blue"]))); \\ true`
+ * `console.log(v(["blue", "yellow"]).unify(v(["blue", "yellow"]))); \\ true and domain=["blue", "yellow"]`
+* Unify two variables with different domain, 
+ * `console.log(v(["blue", "red"]).unify(v(["blue", "yellow"]))); \\ true and domain=["blue"]`
+ * `console.log(v(["blue", "yellow", "red"]).unify(v(["blue", "yellow"]))); \\ true and domain=["blue", "yellow"]`
+* Unify two variables with excluding domains,
+ * `console.log(v(["blue"]).unify(v(["yellow"]))); \\ false`, variables will never be equal, 
+ * `console.log(v(["blue", "yellow"]).unify(v(["red", "white"]))); \\ false, variables will never be equal because domains has no common values.
+
 
 ## WORK IN PROGRESS :dancer: 
 -- Need to finish this documentation, meanwhile check the API ;) 
