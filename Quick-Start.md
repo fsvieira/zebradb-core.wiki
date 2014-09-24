@@ -53,6 +53,13 @@ Use setNoValue(value) to constrain variable to not ever get that value,
  * `console.log(v(["red", "yellow"]).setNoValue("blue")); // true, but domain remains the same`
  * `console.log(v(["blue"]).setNoValue("blue")); // false, value already set to "blue"`
 
+Notice that setNoValue affects domain, meaning that other function like setValue are also affected by it.
+
+## WORK IN PROGRESS :dancer: 
+-- Need to finish this documentation, meanwhile check the API ;) 
+
+
+
 
 
 
