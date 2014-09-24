@@ -138,9 +138,73 @@ console.log(a.getValue()); // undefined
 console.log(b.getValue()); // undefined
 </pre>
 
+## TryValues(sl)
+The tryValues function is a brute force function to find values that can be removed from domain. 
 
-## WORK IN PROGRESS :dancer: 
--- Need to finish this documentation, meanwhile check the API ;) 
+For example lets say we have 3 variables like this:
+<pre>
+var a = v({domain: ["blue", "yellow", "red"]});
+var b = v({domain: ["blue", "red"]});
+var c = v({domain: ["blue", "red"]});
+</pre>
+
+Now we make them distinct:
+<pre>
+a.notUnify(b); // a != b
+a.notUnify(c); // a != c
+b.notUnify(c); // b != c
+</pre>
+
+After notUnify is applied the domain on all vars remain the same because there is nothing 
+to restrain the domain. 
+Now we run try values:
+<pre>
+var sl = Variable.saveAndLoad([a, b, c]);
+a.tryValues(sl); // this will affect only a domain,
+console.log(a.getValues()); // ["yellow"], a="yellow"
+console.log(b.getValues()); // ["blue", "red"]
+console.log(c.getValues()); // ["blue", "red"]
+</pre>
+
+Lets see step by step the execution of tryValues:
+* a="blue"
+ * b cant be blue, so b="red",
+ * c cant be "blue" or "red", so this value is not ok, a cant be "blue" so a domain=["yellow", "red"]
+* a="yellow"
+ * b="blue",
+ * c cant be "blue", so c="red", this value is ok, a domain=["yellow", "red"]
+* a="red"
+ * b cant be equal to red, so b="blue",
+ * c cant be "blue" or "red", so this values is not ok, a cant be "red"
+
+So to all variables get a value a can only be "yellow".
+
+## Listen to events
+To listen to a variable value set event we use onvalue(), to listen to domain change ondomain().
+Domain change events also fires when a value is set.
+
+Example: 
+<pre>
+var a = v({domain: ["yellow", "red", "blue"]});
+a.ondomain(function (a, domain) {
+  console.log("The domain has changed!! d=" + domain)
+});
+
+a.ondomain(function (a, domain) {
+  console.log("Fire other domain change function!! d=" + domain);
+});
+
+a.onvalue (function (a, value) {
+ console.log("Variable value is set!! v=" + value);
+});
+
+a.setNoValue("blue"); // domain changes and fires domain events,
+a.setNoValue("red"); // domain changes to ["yellow"], variable value is set to "yellow", fire domain and value events.
+</pre>
+
+## Conclusion
+Variables provide you with a basic tool of constrain problem solver, letting the user to implement the problem solution as they see fit.
+
 
 
 
