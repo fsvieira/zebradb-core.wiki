@@ -1,4 +1,4 @@
-# Variables API
+# Variable API
 
 * [Static Functions](#static-functions)
  * [v()](#voptions)
