@@ -77,6 +77,24 @@ When variable is successfully unified they behave as being the exactly same vari
  * `console.log(v(["blue"]).unify(v(["yellow"]))); \\ false`, variables will never be equal, 
  * `console.log(v(["blue", "yellow"]).unify(v(["red", "white"]))); \\ false`, variables will never be equal because domains has no common values.
 
+## NotUnify
+Variable not unify is similar to not equal operation, it places a constrain on both variables to not have ever the same value. 
+
+* notUnify simple variables,
+ * `console.log(v().notUnify(v())); \\ true`
+ * `var b=v(); console.log(v(["blue"]).unify(b)); \\ true`, variable b cant ever be equal to "blue" 
+ * `console.log(v(["blue"]).unify(v(["blue"]))); \\ false`, both variables have same value blue...
+ * `console.log(v(["blue", "yellow"]).unify(v(["blue", "yellow"]))); \\ true` if one of the variables takes value "blue" the other will take remaining value "yellow".
+
+notUnify function checks reference and value constrains, if none of constrains are break the notUnify is successfully. 
+
+* notUnify, fail by reference, 
+  * a = b and b = c, so a cant be not equal to c: 
+  <pre>
+      var a = v(), b = v(), c = v();
+      a.unify(b); b.unify (c);
+      console.log(a.notUnify(c)); // false, a = b; b = c so a = c; 
+    </pre> 
 
 ## WORK IN PROGRESS :dancer: 
 -- Need to finish this documentation, meanwhile check the API ;) 
