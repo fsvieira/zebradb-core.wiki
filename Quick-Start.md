@@ -95,6 +95,12 @@ notUnify function checks reference and value constrains, if none of constrains a
       a.unify(b); b.unify (c);
       console.log(a.notUnify(c)); // false, a = b; b = c so a = c; 
     </pre> 
+* notUnify, fail by value, 
+  * a = 1 and b = 1, so a is equal to b and cant be not equal: 
+  <pre>
+      var a = v({domain: ["blue"]}), b = v({domain: ["blue"]});
+      console.log(a.notUnify(b)); // false, a = 1; b = 1 so a = b; 
+    </pre> 
 
 ## WORK IN PROGRESS :dancer: 
 -- Need to finish this documentation, meanwhile check the API ;) 
