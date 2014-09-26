@@ -2,6 +2,8 @@
 
 In this tutorial we will write a solver for sudoku puzzles (9x9 grid).
 
+(** You can find the code here https://github.com/fsvieira/zebrajs/blob/master/examples/sudoku/solver.js **)
+
 First lets include variable lib and setup a test puzzle:
 <pre>
 var Variable = require("../../lib/variable");
