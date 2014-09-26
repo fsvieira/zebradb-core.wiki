@@ -170,8 +170,8 @@ a.setNoValue("blue"); // domain changes and fires domain events,
 a.setNoValue("red"); // domain changes to ["yellow"], variable value is set to "yellow", fire domain and value events.
 </pre>
 
-## Search Methods
-Search methods can be used with variables to find solutions to problems, check (search methods)[search-methods]
+## Search Algoritms
+Search methods can be used with variables to find solutions to problems, check [Search Algoritms](Search Algoritms)
 
 ## Conclusion
 Variables provide you with a basic tool of constrain problem solver, letting the user to implement the problem solution as they see fit.
