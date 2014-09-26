@@ -1,8 +1,8 @@
 # Quick Start
 
 ## Install
-Just copy the file: https://github.com/fsvieira/zebrajs/blob/master/lib/variable.js, to a folder and 
-include it on your (nodejs) application like this:
+Just copy the contents of folder: https://github.com/fsvieira/zebrajs/blob/master/lib/ and 
+include 'variables.js' or other file that you need to your (nodejs) application like this:
 `var Variable = require("variable")`
 
 ## Tests
@@ -11,17 +11,26 @@ A great source of examples are the test file https://github.com/fsvieira/zebrajs
  * Execute mocha (http://visionmedia.github.io/mocha/).
  * You also will need to install should (https://github.com/visionmedia/should.js).
 
+## Create a variable factory
+After including variable lib you will need to create a variable factory, the factory allows you to create variables and it manages the variables.
+
+<pre>
+var Variables = require("lib/variable");
+var factory = new Variables();
+</pre>
+
 ## Create a variable
-There is few options to create a variable:
+To create a variables use factory method v, for convenience I normally do this:
+<pre>
+var v = factory.v;
+</pre>
+
+Now I can use v directly, there is few options to create a variable:
 * No initial values,
- * `var a = new Variable();`
-* Variable with initial value "blue",
- * `var a = new Variable({domain: ["blue"]});`
-* With more than one possible value,
- * `var a = new Variable({domain: ["blue", "yellow"]});`
-* You can also use `var v = Variable.v;` and then:
  * `var a = v();`
+* Variable with initial value "blue",
  * `var a = v({domain: ["blue"]});`
+* With more than one possible value,
  * `var a = v({domain: ["blue", "yellow"]});`
 * Values don't need to be strings they can be anything (except probably NaN, and avoid undefined):
  * `var a = v({domain: [1]});`
@@ -104,80 +113,39 @@ notUnify function checks reference and value constrains, if none of constrains a
 
 ## Save and Load variables
 Sometimes we want to be able to save variables state and restore them, for example if we want to implement a backtrack algorithm we need to be able to save variable state before trying some values and when we are done we need to restore the previews state of variables.
-To do that we can use the Variable.saveAndLoad function to get an object with two methods: save and load.
+To do that we can use the factory.save() and factory.load() functions.
 
 Example:
 <pre>
+var v = factory.v;
 var a=v();
 var b=v();
-var sl = Variable.saveAndLoad([a, b]);
 
 console.log(a.getValue()); // undefined
 console.log(b.getValue()); // undefined
 
 // save variables state,
-sl.save();
+factory.save();
 a.setValue("blue");
 console.log(a.getValue()); // blue
 console.log(b.getValue()); // undefined
 
 // save variable state again,
-sl.save();
+factory.save();
 b.setValue("yellow");
 console.log(a.getValue()); // blue
 console.log(b.getValue()); // yellow
 
 // restore to previews saved state,
-sl.load();
+factory.load();
 console.log(a.getValue()); // blue
 console.log(b.getValue()); // undefined
 
 // restore to init state,
-sl.load();
+factory.load();
 console.log(a.getValue()); // undefined
 console.log(b.getValue()); // undefined
 </pre>
-
-## TryValues(sl)
-The tryValues function is a brute force function to find values that can be removed from domain. 
-
-For example lets say we have 3 variables like this:
-<pre>
-var a = v({domain: ["blue", "yellow", "red"]});
-var b = v({domain: ["blue", "red"]});
-var c = v({domain: ["blue", "red"]});
-</pre>
-
-Now we make them distinct:
-<pre>
-a.notUnify(b); // a != b
-a.notUnify(c); // a != c
-b.notUnify(c); // b != c
-</pre>
-
-After notUnify is applied the domain on all vars remain the same because there is nothing 
-to restrain the domain. 
-Now we run try values:
-<pre>
-var sl = Variable.saveAndLoad([a, b, c]);
-a.tryValues(sl); // this will affect only a domain,
-console.log(a.getValues()); // ["yellow"], a="yellow"
-console.log(b.getValues()); // ["blue", "red"]
-console.log(c.getValues()); // ["blue", "red"]
-</pre>
-
-Lets see step by step the execution of tryValues:
-* a="blue"
- * b cant be blue, so b="red",
- * c cant be "blue" or "red", so this value is not ok, a cant be "blue" so a domain=["yellow", "red"]
-* a="yellow"
- * b="blue",
- * c cant be "blue", so c="red", this value is ok, a domain=["yellow", "red"]
-* a="red"
- * b cant be equal to red, so b="blue",
- * c cant be "blue" or "red", so this values is not ok, a cant be "red"
-
-So to all variables get a value a can only be "yellow".
 
 ## Listen to events
 To listen to a variable value set event we use onvalue(), to listen to domain change ondomain().
@@ -201,6 +169,9 @@ a.onvalue (function (a, value) {
 a.setNoValue("blue"); // domain changes and fires domain events,
 a.setNoValue("red"); // domain changes to ["yellow"], variable value is set to "yellow", fire domain and value events.
 </pre>
+
+## Search Methods
+Search methods can be used with variables to find solutions to problems, check (search methods)[search-methods]
 
 ## Conclusion
 Variables provide you with a basic tool of constrain problem solver, letting the user to implement the problem solution as they see fit.
