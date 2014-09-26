@@ -25,6 +25,8 @@ After `var Variables = requeire("lib/variable")` you can create a variable facto
 # Factory Functions
 ## v(options)
 
+Use v(options) to create a new variable. 
+* Returns the a new variable.
 * Options 
  * domain: array of possible values for the variable. If as only one value then it will be also the variable value.
 
@@ -40,6 +42,22 @@ last saved state.
 * Usage:
  * `factory.save()`, save all, created with factory, variables current state.
  * `factory.load()`, restore variables with last saved state.
+
+# Variable Methods
+
+After creating the factory,
+<pre>
+var Variables = require('lib/variable');
+var factory = new Variables();
+</pre>
+
+You can create variables objects like this:
+<pre>
+var myvar = factory.v();
+</pre>
+
+You can create as many variables as you like, factory will keep track of create variables. 
+This section describes the variable Methods.
 
 ## getValue()
 Returns variable value or undefined if variable has no value.
