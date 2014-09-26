@@ -1,9 +1,9 @@
 # Variable API
-
-* [Static Functions](#static-functions)
+* [Initialization](#initialization)
+ * [new Variables()](#new-variables)
+* [Factory Functions](#factory-functions)
  * [v()](#voptions)
- * [saveAndLoad()](#saveandloadvars)
-
+ * [save() and load()](#save-and-load)
 * [Variable Methods](#variable-methods)
  * [getValue()](#getvalue)
  * [getValues()](#getvalues)
@@ -11,36 +11,35 @@
  * [notUnify()](#notunifyv)
  * [setValue()](#setvaluevalue)
  * [setNoValue()](#setnovaluevalue)
- * [tryValues()](#tryvaluessl)
 
 * [Events](#events)
  * [onvalue()](#onvaluefn)
  * [ondomain()](#ondomainfn)
 
-# Static Functions
-## v(options)
+# Initialization
+## New variables
+After `var Variables = requeire("lib/variable")` you can create a variable factory like this:
+* `var factory = new Variables();`
+  * factory provides methods to create and manage variables.
 
-Creates a new variable, same as `new Variable(options)`
+# Factory Functions
+## v(options)
 
 * Options 
  * domain: array of possible values for the variable. If as only one value then it will be also the variable value.
 
 * Usage: 
- * `var a = Variable.v()`
- * `var a = Variable.v({domain: ["blue"])`, variable has "blue" value and domain ["blue"],
- * `var a = Variable.v({domain: [1, 2, 3])`,
- * `var a = Variable.v({domain: ["blue", "yellow", "red"])`.
+ * `var a = factory.v()`
+ * `var a = factory.v({domain: ["blue"])`, variable has "blue" value and domain ["blue"],
+ * `var a = factory.v({domain: [1, 2, 3])`,
+ * `var a = factory.v({domain: ["blue", "yellow", "red"])`.
 
-# Varible Methods
-## saveAndLoad(vars)
-
-Returns an object to save and load variables state.
-* vars: array of variables to save/load,
-* returns an object with a save and load method.
+## save() and load()
+The method save will save all factory variable current state, load will restore all variables to 
+last saved state.
 * Usage:
- * `var sl = Variable.saveAndLoad([a, b, c]);`
- * `sl.save()` save variable a, b, c state,
- * `sl.load()` restore saved state of variables a, b, c.
+ * `factory.save()`, save all, created with factory, variables current state.
+ * `factory.load()`, restore variables with last saved state.
 
 ## getValue()
 Returns variable value or undefined if variable has no value.
@@ -86,15 +85,6 @@ Restrict variable to not be equal to value.
  * false: variable is already set with this value, so it cant be different from this value.
 * Usage:
  * `a.setNoValue("blue")`
-
-## tryValues(sl)
-TryValues function is a brute force function that will try all possible variable values and check if other constrained variables hold (if they are guaranteed to have a value).
-This function is meant to reduce the domain (possible) values.
-
-* Params:
- * sl: an object with save and load methods, to save and load variables. (See [saveAndLoad()](#saveandloadvars))
-* Usage:
- * `a.tryValues()`
 
 # Events
 ## onvalue(fn)
