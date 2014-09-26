@@ -8,5 +8,6 @@ The core of zebra lib are the variables.
 
 * [Quick Start](Quick Start)
 * [Variable API](Variable API)
+* [Search Algorithms](Search Algorithms)
 
 
