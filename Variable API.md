@@ -3,7 +3,8 @@
  * [new Variables()](#new-variables)
 * [Factory Functions](#factory-functions)
  * [v()](#voptions)
- * [save() and load()](#save-and-load)
+ * [save(), load() and pop](#save-load-and-pop)
+ * [getVars()](#getvars)
 * [Variable Methods](#variable-methods)
  * [getValue()](#getvalue)
  * [getValues()](#getvalues)
@@ -36,12 +37,18 @@ Use v(options) to create a new variable.
  * `var a = factory.v({domain: [1, 2, 3])`,
  * `var a = factory.v({domain: ["blue", "yellow", "red"])`.
 
-## save() and load()
+## save(), load() and pop()
 The method save will save all factory variable current state, load will restore all variables to 
-last saved state.
+last saved state. pop() will free variable saved state but will not restore it.
 * Usage:
  * `factory.save()`, save all, created with factory, variables current state.
  * `factory.load()`, restore variables with last saved state.
+ * `factory.pop()`, free variable saved state but don't restore it.
+
+## getVars()
+Returns a Array with all factory variables.
+* Usage
+ * `factory.getVars()`
 
 # Variable Methods
 
