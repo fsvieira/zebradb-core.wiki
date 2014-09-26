@@ -10,4 +10,6 @@ The core of zebra lib are the variables.
 * [Variable API](Variable API)
 * [Search Algorithms](Search Algorithms)
 
+* Tutorials
+ * [Sudoku Solver](Sudoku Solver)
 
