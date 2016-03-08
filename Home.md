@@ -6,8 +6,7 @@ Zebrajs system consists of two parts the definitions and the query, both parts s
 
 The zebra language is very simple, it only has constants, variables, tuples, negation and ignore.
 
-* [Quick Start](Quick Start)
+* [Language Introduction](Language Introduction)
 
-* Tutorials
- * [Sudoku Solver](Sudoku Solver)
+
 
