@@ -60,6 +60,73 @@ Removes a callback from the events list of eventName.
 
 Triggers an event with eventName and calls all its events listenner with the provided value.
 
+### Example
+
 ```js
    events.trigger("myEvent", myEventCallback);
 ```
+
+# Zebrajs Events
+
+The Session object trigger and makes available the following events.
+
+## query-start 
+
+Query start event is fired when the root branch of query processing is created, the id of that branch 
+is passed to the event handler function.
+
+### Example
+```js
+session.events.on("query-start", (queryBranchId) => {... code ...}
+```
+## success
+
+Success event is fired when a successfully query solution is found, the successfully branch id is passed
+to the event handler function.
+
+### Example
+```js
+session.events.on('success', (branchId) => {
+    // get the query branch id,
+    const queryBranchId = session.zvs.getObject(branchId, session.zvs.data.global("queryBranchId")).data;
+    ... more code ...
+}
+```
+
+## track
+
+The track event is fired for all branches that are created to solve a query, the value passed to the event handler includes the tracking id that corresponds to the root query branch id (id), and the number of still active (actives) branches for that query.
+
+### Example
+```js
+session.events.on('track', ({id: queryBranchId, actives}) => {
+  ... code ...
+}
+```
+
+## error
+  The error event is fired when there is a error, the reason is passed as a string to the event handler.
+
+### Example
+```js
+session.events.on('error', (error) => {
+  ... code ...
+}
+```
+
+## halt
+
+The halt event is fired when there is nothing more to be processed, the session does not close after this event
+and you can still send more definitions/queries to be processed. 
+
+### Example
+```js
+session.events.on('error', (error) => {
+  ... code ...
+}
+```
+
+# toString(zebraJsJsonFormat)
+
+It convert a zebrajs to a human readable string, in the form of input language. 
+
