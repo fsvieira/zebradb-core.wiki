@@ -5,10 +5,11 @@ Session class creates a new zebrajs environment to start processing multiple def
 ## Session()
 
 ### Example:
-`
+```js
   const {Session} = require("zebrajs");
   const session = new Session();
-`
+```
+
 ## 
 
 ## Session({Options})
