@@ -86,7 +86,7 @@ to the event handler function.
 
 ### Example
 ```js
-session.events.on('success', (branchId) => {
+session.events.on("success", (branchId) => {
     // get the query branch id,
     const queryBranchId = session.zvs.getObject(branchId, session.zvs.data.global("queryBranchId")).data;
     ... more code ...
@@ -99,7 +99,7 @@ The track event is fired for all branches that are created to solve a query, the
 
 ### Example
 ```js
-session.events.on('track', ({id: queryBranchId, actives}) => {
+session.events.on("track", ({id: queryBranchId, actives}) => {
   ... code ...
 }
 ```
@@ -109,7 +109,7 @@ session.events.on('track', ({id: queryBranchId, actives}) => {
 
 ### Example
 ```js
-session.events.on('error', (error) => {
+session.events.on("error", (error) => {
   ... code ...
 }
 ```
@@ -121,12 +121,18 @@ and you can still send more definitions/queries to be processed.
 
 ### Example
 ```js
-session.events.on('error', (error) => {
+session.events.on("error", (error) => {
   ... code ...
 }
 ```
 
 # toString(zebraJsJsonFormat)
 
-It convert a zebrajs to a human readable string, in the form of input language. 
+It convert a zebrajs json to a human readable string, in the form of input language. 
 
+### Example
+```js
+session.events.success('success', (branchId) => {
+  console.log(toString(session.zvs.getObject(branchId, session.zvs.data.global("query"))));
+}
+```
