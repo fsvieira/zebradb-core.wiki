@@ -22,16 +22,49 @@ Session class creates a new zebrajs environment to start processing multiple def
   const session = new Session();
 ```
 
-## 
-
 ## Session({Options})
 
- (TODO)
+Session can be created with a options object, that may include the following optional parameters:
+ * events, a Event object, if none is provided than a new Event object is created.
+ * readFile, a function that receives a filename as parameter and return a promise that will resolve to the content of that filename. This function is called when a file is included on zebrajs language. 
+ * {settings}
+   * depth, the max depth allowed to find a solution, if none is provided that the there is no restriction to 
+the depth of branches created to find a solution.
+
+## Example
+```js
+  const session = new Session({
+    events: new Events(),
+    readFile: (filename) => {
+      return new Promise((resolve, reject) {
+          // read file from disk
+          fs.readFile(filename, resolve);
+      });
+    },
+    settings: {
+      depth: 100
+    }
+  });
+```
+
+## session.add({value: ZebrajsLanguageString})
+
+After Session is created add is used to start processing, add receives an object with a value field containing a string in the format of zebrajs language.
+
+## Example
+```js
+  session.add("(blue yellow) (yellow blue) ?('x 'y)");
+```
+
+## session.zvs (zebra version system)
+
+(TODO)
 
 # Events
 
 A simple class to manage and fire events.
 
+### Example
 ```js
   const {Events} = require("zebrajs");
   const events = new Events();
