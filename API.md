@@ -69,7 +69,8 @@ Creates a new set of definitions on the db.
 
  Return a promise, on success resolves with the db object as argument, on error rejects with reason as argument.
 
- Note: When we do a query we should make sure all definitions are successfully created on database.
+ Note: When we do a query we should make sure that all definitions are successfully created on database.
+
 ### Example
 ```js
   db.query("?(do it 'x)", (json) => console.log(JSON.stringify(json))
