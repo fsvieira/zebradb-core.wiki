@@ -36,7 +36,43 @@ exists with the same dbname than it will be rejected.
  Returns a promise 
 
 # Z.list()
+ List all databases available.
 
+# db.create ({id, description, definitions})
+
+Creates a new set of definitions on the db.
+
+ * db, connection object from Z.connection method,
+ * id, a id string to identify the definitions, (ex. "natural numbers" or "nat.z"),
+ * description, what does this set of definitions define,
+ * definitions, a string on zebra language format containing the definitions.
+
+ Return a promise, on success return the db object as argument, on error rejects with reason as argument.
+
+### Example
+```js
+  db.create(
+        "natural numbers",
+        "Peanno alike natural numbers",
+        "(nat 0) (nat (nat 'x))"
+    )
+    .then(
+       db => db.query("(nat 0)", n => console.log(JSON.stringify(n)))
+    )
+``` 
+
+# db.query(query, callback)
+
+ * db, connection object from Z.connection method,
+ * query, a string on zebra language containing the query,
+ * callback, for every result found it will call the provided callback with the result as a zebra JSON format, 
+
+ Return a promise, on success resolves with the db object as argument, on error rejects with reason as argument.
+
+### Example
+```js
+  db.query("?(do it 'x)", (json) => console.log(JSON.stringify(json))
+```
 
 # toString(zebraJsJsonFormat)
 
@@ -44,7 +80,5 @@ It convert a zebrajs json to a human readable string, in the form of input langu
 
 ### Example
 ```js
-session.events.success('success', (branchId) => {
-  console.log(toString(session.zvs.getObject(branchId, session.zvs.data.global("query"))));
-}
+   db.query("?(blue)", (json) => console.log(toString(json)))
 ```
